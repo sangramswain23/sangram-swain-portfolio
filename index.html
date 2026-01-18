@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangram Swain | Java Developer | Entry-Level Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent: #4f46e5;
+            --card-bg: #f8fafc;
+            --border: #e2e8f0;
+            --nav-blur: rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #818cf8;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --nav-blur: rgba(15, 23, 42, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            transition: background 0.3s ease;
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; background: var(--nav-blur); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+        .theme-toggle { background: none; border: none; cursor: pointer; color: var(--text-main); font-size: 1.2rem; }
+
+        /* Hero Section */
+        header { 
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 10%;
+        }
+        .title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 1rem; }
+        .subtitle { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin-bottom: 2.5rem; }
+        
+        /* Buttons */
+        .btn-group { display: flex; gap: 1rem; }
+        .btn { 
+            padding: 0.8rem 2rem; border-radius: 6px; text-decoration: none; 
+            font-weight: 500; transition: 0.3s; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-outline { border: 1px solid var(--border); color: var(--text-main); }
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        /* General Sections */
+        section { padding: 100px 10% 60px; border-bottom: 1px solid var(--border); }
+        .section-header { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 3rem; }
+
+        /* About & Skills */
+        .about-text { max-width: 800px; color: var(--text-muted); font-size: 1.1rem; }
+        .skills-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 2rem; margin-top: 3rem;
+        }
+        .skill-category h3 { margin-bottom: 1rem; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .skill-list { list-style: none; color: var(--text-muted); }
+        .skill-list li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-list li::before { content: "→"; color: var(--accent); }
+
+        /* Projects */
+        .project-card { 
+            background: var(--card-bg); padding: 2.5rem; border-radius: 12px; 
+            margin-bottom: 2.5rem; border: 1px solid var(--border);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+        .card-github-link {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            color: var(--text-muted); font-size: 1.4rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+        .card-github-link:hover { color: var(--accent); transform: scale(1.1); }
+
+        .project-meta { color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-bottom: 1rem; padding-right: 2rem; }
+        .project-desc { margin-bottom: 1.5rem; color: var(--text-muted); }
+        .project-details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; font-size: 0.95rem; }
+        .detail-item strong { display: block; color: var(--text-main); margin-bottom: 0.25rem; }
+
+        /* Education & Contact */
+        .edu-item { margin-bottom: 1rem; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .contact-link { text-decoration: none; color: var(--text-main); display: flex; align-items: center; gap: 1rem; transition: 0.2s; }
+        .contact-link:hover { color: var(--accent); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 3rem 10%; color: var(--text-muted);
+            font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .project-details { grid-template-columns: 1fr; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">Sangram Swain</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact & Profiles</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-switch"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+
+    <header>
+        <h1 class="title">Sangram Swain</h1>
+        <p class="subtitle">Java Developer | Entry-Level Software Engineer</p>
+        <p class="subtitle" style="font-size: 1.1rem; margin-top: -1.5rem;">B.Tech in Electronics & Communication Engineering. Focused on server-side logic and robust RESTful services.</p>
+        <div class="btn-group">
+            <a href="mailto:sangramswain.skp@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Email Me</a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-header">About Me</h2>
+        <p class="about-text">
+            I am an entry-level software engineer with a Bachelor of Technology in Electronics & Communication Engineering, focused on building Java-based web applications.<br><br>
+            I have hands-on experience working across both frontend and backend layers using Java, Spring Boot, and PostgreSQL. I am comfortable building user interfaces with HTML, CSS, and JavaScript and integrating them with backend services. Over time, my project work has given me a <strong>stronger hands-on focus on backend development</strong>, including designing REST APIs, implementing authentication, handling request flow, and managing relational data using PostgreSQL.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-header">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Programming & Backend</h3>
+                <ul class="skill-list">
+                    <li>Java 17 (OOPs, Collections, Exceptions, Multithreading & Concurrency Basics)</li>
+                    <li>Spring Boot 3.x (MVC, Data JPA)</li>
+                    <li>REST API Development</li>
+                    <li>Servlet Filters & JWT Basics</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Databases & Persistence</h3>
+                <ul class="skill-list">
+                    <li>PostgreSQL</li>
+                    <li>JDBC</li>
+                    <li>Hibernate/JPA</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Tools & Frontend</h3>
+                <ul class="skill-list">
+                    <li>Git & GitHub</li>
+                    <li>Maven & Postman</li>
+                    <li>HTML, CSS, JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Conceptual Exposure</h3>
+                <ul class="skill-list">
+                    <li>Microservices Architecture</li>
+                    <li>Apache Kafka & Redis</li>
+                    <li>Docker & Kubernetes</li>
+                    <li>Monorepo vs. Polyrepo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-header">Projects</h2>
+
+        <div class="project-card">
+            <a href="https://github.com/sangramswain23/api-rate-limiter-spring-boot" target="_blank" class="card-github-link" title="View Source Code">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <div class="project-meta">Spring Boot • Filters • Concurrency</div>
+            <h3 class="project-title">API Rate Limiter</h3>
+            <p class="project-desc">An API throttling mechanism designed to regulate request rates and protect backend resources.</p>
+            <div class="project-details">
+                <div class="detail-item">
+                    <strong>Problem Statement</strong>
+                    Unrestricted API access can lead to resource exhaustion and service instability during traffic spikes.
+                </div>
+                <div class="detail-item">
+                    <strong>Key Backend Logic</strong>
+                    Implemented an IP-based rate-limiting mechanism using a fixed-window strategy. Utilized `OncePerRequestFilter` to intercept requests and managed thread-safe counters using `ConcurrentHashMap`.
+                </div>
+                <div class="detail-item">
+                    <strong>Tech Stack</strong>
+                    Spring Boot, Servlet Filters, Java Concurrency.
+                </div>
+                <div class="detail-item">
+                    <strong>Learning Outcome</strong>
+                    Gained experience in handling parallel requests and adhering to HTTP standards by implementing 429 (Too Many Requests) response codes.
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <a href="https://github.com/sangramswain23/WeatherTrip-Smart-Travel-Planner" target="_blank" class="card-github-link" title="View Source Code">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <div class="project-meta">Spring Boot • JWT • REST APIs</div>
+            <h3 class="project-title">WeatherTrip – Smart Travel Planner</h3>
+            <p class="project-desc">A smart travel engine integrating external APIs for weather-based trip recommendations.</p>
+            <div class="project-details">
+                <div class="detail-item">
+                    <strong>Problem Statement</strong>
+                    Travelers need coordinated planning based on real-time weather forecasts and geolocation data.
+                </div>
+                <div class="detail-item">
+                    <strong>Key Backend Logic</strong>
+                    Engineered a secure architecture with JWT authentication. Integrated OpenWeatherMap and Geoapify APIs and designed a recommendation engine using forecast analytics.
+                </div>
+                <div class="detail-item">
+                    <strong>Tech Stack</strong>
+                    Spring Boot, JWT, PostgreSQL, External APIs.
+                </div>
+                <div class="detail-item">
+                    <strong>Learning Outcome</strong>
+                    Mastered structured exception handling and CORS configuration for backend stability.
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <a href="https://github.com/sangramswain23/student-management-system" target="_blank" class="card-github-link" title="View Source Code">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <div class="project-meta">Core Java • OOPs • Collections</div>
+            <h3 class="project-title">Student Management System</h3>
+            <p class="project-desc">A lightweight CRUD application for managing educational records.</p>
+            <div class="project-details">
+                <div class="detail-item">
+                    <strong>Problem Statement</strong>
+                    Institutions require simple systems for record management without heavy enterprise overhead.
+                </div>
+                <div class="detail-item">
+                    <strong>Key Backend Logic</strong>
+                    Developed a console application utilizing OOP principles. Used the Collections Framework for data management and implemented custom exception handling.
+                </div>
+                <div class="detail-item">
+                    <strong>Tech Stack</strong>
+                    Core Java, Collections Framework.
+                </div>
+                <div class="detail-item">
+                    <strong>Learning Outcome</strong>
+                    Solidified understanding of data structures and modular, clean code design in Java.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-header">Education</h2>
+        <div class="edu-item">
+            <h3 style="font-family: 'Playfair Display', serif;">B.Tech in Electronics & Communication Engineering</h3>
+            <p style="color: var(--text-muted);">BPUT University | 2021 – 2025</p>
+            <p style="font-weight: 600;">CGPA: 8.28</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-header">Contact & Profiles</h2>
+        <div class="contact-grid">
+            <a href="mailto:sangramswain.skp@gmail.com" class="contact-link">
+                <i class="fa-solid fa-envelope fa-2x"></i>
+                <div><strong>Email</strong><br>sangramswain.skp@gmail.com</div>
+            </a>
+            <a href="https://linkedin.com/in/sangram23" class="contact-link" target="_blank">
+                <i class="fa-brands fa-linkedin fa-2x"></i>
+                <div><strong>LinkedIn</strong><br>in/sangram23</div>
+            </a>
+            <a href="https://github.com/sangramswain23" class="contact-link" target="_blank">
+                <i class="fa-brands fa-github fa-2x"></i>
+                <div><strong>GitHub</strong><br>sangramswain23</div>
+            </a>
+            <a href="https://hackerrank.com/sangramswain23" class="contact-link" target="_blank">
+                <i class="fa-brands fa-hackerrank fa-2x"></i>
+                <div><strong>HackerRank</strong><br> Java & SQL</div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            © 2026 Sangram Swain — Java Developer | Entry-Level Software Engineer · 
+            <!-- <a href="https://github.com/sangramswain23" target="_blank">GitHub</a> -->
+        </p>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('theme-switch');
+        const body = document.body;
+        const icon = themeBtn.querySelector('i');
+
+        themeBtn.addEventListener('click', () => {
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            }
+        });
+    </script>
+</body>
+</html>
